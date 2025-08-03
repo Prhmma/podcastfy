@@ -8,7 +8,7 @@ class OpenAITTS(TTSProvider):
     """OpenAI Text-to-Speech provider."""
     
     # Provider-specific SSML tags
-    PROVIDER_SSML_TAGS: List[str] = ['break', 'emphasis']
+    PROVIDER_SSML_TAGS: List[str] = ['break', 'emphasis', 'prosody']
     
     def __init__(self, api_key: Optional[str] = None, model: str = "tts-1-hd"):
         """

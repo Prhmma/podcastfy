@@ -10,6 +10,9 @@ logger = logging.getLogger(__name__)
 class GeminiTTS(TTSProvider):
     """Google Cloud Text-to-Speech provider for single speaker."""
     
+    # Google TTS supports many SSML tags including prosody
+    PROVIDER_SSML_TAGS: List[str] = ['break', 'emphasis', 'prosody', 'speak', 'voice', 'audio', 'say-as']
+    
     def __init__(self, api_key: str = None, model: str = "en-US-Journey-F"):
         """
         Initialize Google Cloud TTS provider.
@@ -80,7 +83,7 @@ class GeminiTTS(TTSProvider):
     
     def get_supported_tags(self) -> List[str]:
         """Get supported SSML tags."""
-        return self.COMMON_SSML_TAGS
+        return self.COMMON_SSML_TAGS + self.PROVIDER_SSML_TAGS
         
     def validate_parameters(self, text: str, voice: str, model: str) -> None:
         """

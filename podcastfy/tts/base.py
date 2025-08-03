@@ -9,7 +9,7 @@ class TTSProvider(ABC):
     
     # Common SSML tags supported by most providers
     COMMON_SSML_TAGS: ClassVar[List[str]] = [
-        'lang', 'p', 'phoneme', 's', 'sub'
+        'lang', 'p', 'phoneme', 's', 'sub', 'prosody'
     ]
     
     @abstractmethod
@@ -106,10 +106,20 @@ class TTSProvider(ABC):
         supported_tags.extend(additional_tags)
 
         # Create a pattern that matches any tag not in the supported list
-        pattern = r'</?(?!(?:' + '|'.join(supported_tags) + r')\b)[^>]+>'
-
-        # Remove unsupported tags
-        cleaned_text = re.sub(pattern, '', input_text)
+        # Use a more precise approach to handle both opening and closing tags
+        def tag_replacer(match):
+            full_tag = match.group(0)
+            # Extract tag name from either <tagname> or </tagname>
+            tag_match = re.match(r'</?([^>\s]+)', full_tag)
+            if tag_match:
+                tag_name = tag_match.group(1)
+                if tag_name in supported_tags:
+                    return full_tag  # Keep supported tags
+            return ''  # Remove unsupported tags
+        
+        # Pattern to match all tags (opening and closing with attributes)
+        all_tags_pattern = r'</?[^>]+>'
+        cleaned_text = re.sub(all_tags_pattern, tag_replacer, input_text)
 
         # Remove any leftover empty lines
         cleaned_text = re.sub(r'\n\s*\n', '\n', cleaned_text)

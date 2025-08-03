@@ -7,6 +7,10 @@ from typing import List
 from ..base import TTSProvider
 
 class EdgeTTS(TTSProvider):
+    
+    # Edge TTS has excellent SSML support including prosody
+    PROVIDER_SSML_TAGS: List[str] = ['break', 'emphasis', 'prosody', 'speak', 'voice', 'audio']
+    
     def __init__(self, api_key: str = None, model: str = None):
         """
         Initialize Edge TTS provider.
@@ -48,4 +52,5 @@ class EdgeTTS(TTSProvider):
         
     def get_supported_tags(self) -> List[str]:
         """Get supported SSML tags."""
-        return self.COMMON_SSML_TAGS
+        # Edge TTS supports both common and provider-specific tags
+        return self.COMMON_SSML_TAGS + self.PROVIDER_SSML_TAGS

@@ -84,6 +84,46 @@ Podcastfy uses the default TTS configuration stored in [podcastfy/conversation_c
   - `answer`: "en-US-EricNeural"
     - Default voice for answers using Edge TTS.
 
+### SSML Prosody Support
+
+All TTS providers now support SSML prosody tags for controlling speech characteristics:
+
+- **Rate (Speed)**: Control speech speed
+  - Numeric values: `"0.5"` to `"2.0"` (50% to 200% of normal speed)
+  - Descriptive: `"x-slow"`, `"slow"`, `"medium"`, `"fast"`, `"x-fast"`
+  - Percentage: `"80%"`, `"120%"`
+
+- **Pitch**: Control voice pitch
+  - Semitones: `"-12st"` to `"+12st"`
+  - Percentage: `"-50%"` to `"+50%"`
+  - Descriptive: `"x-low"`, `"low"`, `"medium"`, `"high"`, `"x-high"`
+  - Relative: `"-1.0"`, `"+0.5"`
+
+- **Volume**: Control volume level
+  - Descriptive: `"silent"`, `"x-soft"`, `"soft"`, `"medium"`, `"loud"`, `"x-loud"`
+  - Decibel: `"+6dB"`, `"-3dB"`
+
+**Usage Examples:**
+
+```xml
+<!-- Basic usage -->
+<prosody rate="0.85" pitch="-1.0">This will be slower and lower pitched</prosody>
+
+<!-- Multiple attributes -->
+<prosody rate="fast" pitch="high" volume="loud">Excited speech!</prosody>
+
+<!-- In conversation config instructions -->
+- character: "Host"
+  instructions: "Use <prosody rate=\"1.1\" pitch=\"+0.5\">excited speech</prosody> for emphasis."
+  voice: "en-US-AriaNeural"
+```
+
+**Provider Compatibility:**
+- Edge TTS: Full prosody support (recommended)
+- Gemini TTS: Good prosody support
+- OpenAI TTS: Limited prosody support (tags preserved but may not affect output)
+- ElevenLabs: Tags preserved but no prosody effects
+
 ### General TTS Settings
 
 - `default_tts_model`: "openai"
